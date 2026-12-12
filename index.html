@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>児童扶養手当・ひとり親控除 一括チェッカー（令和8年度改定対応）</title>
+<meta name="description" content="児童扶養手当の所得制限・養育費8割算入・ひとり親控除・住民税非課税135万円を一括試算（参考目安・2026年12月時点）">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>児童扶養手当・ひとり親控除<br>所得制限・養育費8割・非課税135万円 一括チェッカー</h1>
+  <p><span class="badge">参考目安（2026年12月時点）</span> 令和8年度改定対応・入力はこの端末内のみで処理（外部送信なし）</p>
+</header>
+<main>
+<section class="card" aria-labelledby="h-in">
+  <h2 id="h-in">入力 <span class="badge">参考目安（2026年12月時点）</span></h2>
+  <p class="note">初期値はすべて参考目安です。各項目を自由に上書きできます。金額はすべて円（年額）。空欄は0として扱います。</p>
+  <div class="grid">
+    <label>算定対象年度<select id="incomeYear"><option value="R8_2026">R8_2026（令和8年分・給与控除74万・子の所得62万以下）</option><option value="R7_2025">R7_2025（令和7年分・給与控除65万）</option></select></label>
+    <label>申請者区分<select id="applicantType"><option value="parent">parent（父または母）</option><option value="carer">carer（養育者）</option></select></label>
+    <label>対象児童数（人）<input id="numChildren" type="number" inputmode="numeric" min="0" step="1" value="1"></label>
+    <label>扶養親族等の人数（人）<input id="nDep" type="number" inputmode="numeric" min="0" step="1" value="1"></label>
+    <label>うち老人扶養親族等（人）<input id="nElderlyDep" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+    <label>うち特定扶養親族等（人）<input id="nSpecificDep" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+    <label>年間給与収入（円）<input id="salaryRev" type="number" inputmode="numeric" min="0" step="1" value="1800000"></label>
+    <label>養育費の年間受取額（円）<input id="childSupportAnnual" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+    <label>その他の所得（円）<input id="otherIncome" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+    <label>年金所得（円）<input id="pensionIncome" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+    <label>手当て所得の対象控除・その他（円）<input id="miscJftDeductions" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+    <label>子の総所得金額等の最大（円）<input id="childMaxIncome" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+    <label>社会保険料控除（円・空欄で給与×14.4%）<input id="socialInsurance" type="number" inputmode="numeric" min="0" step="1" value="" placeholder="自動"></label>
+    <label>基礎控除（円・空欄で自動の暫定値）<input id="basicDeduction" type="number" inputmode="numeric" min="0" step="1" value="" placeholder="自動"></label>
+  </div>
+  <fieldset>
+    <legend>同居の扶養義務者（実家の親など）</legend>
+    <label class="chk"><input id="hasObligor" type="checkbox"> 同居の扶養義務者がいる</label>
+    <div class="grid" id="obligorBox">
+      <label>扶養義務者の所得（円）<input id="obligorIncome" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+      <label>扶養義務者の扶養人数（人）<input id="nObligorDep" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+      <label>うち老人扶養親族（人）<input id="nObligorElderly" type="number" inputmode="numeric" min="0" step="1" value="0"></label>
+    </div>
+  </fieldset>
+  <div class="btns">
+    <button type="button" id="resetBtn">リセット</button>
+    <button type="button" id="copyBtn" class="primary">結果をコピー</button>
+  </div>
+  <p id="copyMsg" role="status" aria-live="polite" class="note"></p>
+</section>
+
+<section class="card" aria-labelledby="h-out">
+  <h2 id="h-out">判定結果 <span class="badge">参考目安（2026年12月時点）</span></h2>
+  <div id="statusBox" class="status"></div>
+  <table class="res"><tbody id="resBody"></tbody></table>
+  <div id="warnBox"></div>
+</section>
+
+<section class="card" aria-labelledby="h-trap">
+  <h2 id="h-trap">見落としやすい3つのポイント</h2>
+  <ul>
+    <li>養育費は受取額の8割（1円未満四捨五入）が手当の所得に加算されます。</li>
+    <li>同居の扶養義務者の所得が限度額以上だと、本人所得が低くても支給停止になります。</li>
+    <li>申請者本人（父・母）の手当所得の計算ではひとり親控除（35万円）は差し引けません。</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="h-link">
+  <h2 id="h-link">関連リンク</h2>
+  <ul>
+    <li><a href="https://note.com/wotaby" target="_blank" rel="noopener">解説記事（note：wotaby）</a></li>
+    <li><a href="https://www.amazon.co.jp/s?k=%E5%85%90%E7%AB%A5%E6%89%B6%E9%A4%8A%E6%89%8B%E5%BD%93+%E3%81%B2%E3%81%A8%E3%82%8A%E8%A6%AA+%E7%A8%8E%E9%87%91&amp;tag=henachokoo09-22" target="_blank" rel="noopener sponsored">児童扶養手当・ひとり親の税金の本を探す（Amazonアソシエイト）</a></li>
+    <li><a href="https://wotaby.github.io/resident-tax-exemption-checker/" target="_blank" rel="noopener">住民税非課税チェッカー</a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p>本ツールは参考目安（2026年12月時点）の試算であり、実際の支給可否・金額は自治体の判定が優先されます。税額は簡易計算（所得税は復興特別所得税込み、住民税は所得割10%＋均等割5,000円）です。</p>
+</footer>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
